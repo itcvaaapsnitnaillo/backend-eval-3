@@ -25,7 +25,7 @@ MEDIA_URL = '/img/'
 SECRET_KEY = 'django-insecure-p3a*6&$x*9wqk-3=-^#n54!67yc)lu4xv(6r#oj(63r)yf!hwx'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['34.229.144.228', '127.0.0.1']
 STATIC_ROOT = BASE_DIR / 'static_files' 
@@ -141,3 +141,6 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ]
 }
+LOGIN_REDIRECT_URL = 'redirect_home'
+LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = '/accounts/login/'

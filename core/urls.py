@@ -19,8 +19,10 @@ from django.urls import path, include
 
 from django.conf import settings
 from django.conf.urls.static import static
+from accounts.views import redirect_by_group
 
 urlpatterns = [
+    path('', redirect_by_group, name='redirect_home'),
     path('admin/', admin.site.urls),
     path('cliente/', include('cliente.urls')), 
     path('accounts/', include('django.contrib.auth.urls')),
