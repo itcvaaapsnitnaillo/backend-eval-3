@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mt-4 text-danger">Eliminar Categoría</h2>
+    <hr>
+    <div class="card p-4 shadow-sm">
+        <p class="lead">¿Está seguro que desea eliminar la categoría **"{{ object.name }}"**?</p>
+        <div class="alert alert-warning" role="alert">
+            🚨 **Advertencia:** Esta acción es irreversible. Se recomienda primero eliminar cualquier Producto que esté asociado a esta categoría.
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger mr-2">
+                <i class="fas fa-trash-alt"></i> Confirmar Eliminación
+            </button>
+            <a href="{% url 'catalogo:category_list_html' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock content %}

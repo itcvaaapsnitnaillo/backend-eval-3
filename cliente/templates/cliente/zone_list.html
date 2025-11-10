@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mantenedor de Zonas</h2>
+        
+        <div> 
+            <a href="{% url 'cliente:zone_export_excel' %}" class="btn btn-primary me-2">
+                <i class="fas fa-file-excel"></i> Exportar a Excel
+            </a>
+
+            {% if perms.cliente.add_zone %}
+                <a href="{% url 'cliente:zone_create_html' %}" class="btn btn-success"><i class="fas fa-plus"></i> Crear Nueva Zona</a>
+            {% endif %}
+        </div> 
+    </div> 
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form method="GET" class="d-flex">
+            <input type="text" name="q" value="{{ request.GET.q|default:'' }}" class="form-control me-2" placeholder="Buscar por Nombre/Dirección">
+            <button type="submit" class="btn btn-secondary">Buscar</button>
+            {% if request.GET.q %}<a href="{% url 'cliente:zone_list_html' %}" class="btn btn-outline-secondary ms-2">Limpiar</a>{% endif %}
+            
+            {% if current_page_size and current_page_size != 15 %}
+                <input type="hidden" name="page_size" value="{{ current_page_size }}">
+            {% endif %}
+        </form>
+
+        <form method="GET" class="d-flex align-items-center">
+            <label for="page_size" class="me-2 text-nowrap">Registros por página:</label>
+            <select name="page_size" id="page_size" class="form-select" onchange="this.form.submit()">
+                {% for option in pagination_options %}
+                    <option value="{{ option }}" {% if option == current_page_size %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+            </select>
+            {% for key, value in request.GET.items %}
+                {% if key != 'page_size' and key != 'page' %}
+                    <input type="hidden" name="{{ key }}" value="{{ value }}">
+                {% endif %}
+            {% endfor %}
+        </form>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    <a href="?order_by=name{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if current_page_size %}&page_size={{ current_page_size }}{% endif %}">
+                        Nombre de Zona 
+                    </a>
+                </th>
+                <th>
+                    <a href="?order_by=address{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if current_page_size %}&page_size={{ current_page_size }}{% endif %}">
+                        Dirección
+                    </a>
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for zone in zones %}
+            <tr>
+                <td>{{ zone.name }}</td>
+                <td>{{ zone.address }}</td>
+                <td>
+                    {% if perms.cliente.change_zone %}
+                        <a href="{% url 'cliente:zone_update_html' zone.pk %}" class="btn btn-sm btn-info">Editar</a>
+                    {% endif %}
+                    
+                    {% if perms.cliente.delete_zone %}
+                        <a href="{% url 'cliente:zone_delete_html' zone.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% include 'cliente/paginator.html' %} 
+
+{% endblock %}

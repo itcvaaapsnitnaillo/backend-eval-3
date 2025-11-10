@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mt-4 text-danger">Eliminar Dispositivo</h2>
+    <hr>
+    <div class="card p-4 shadow-sm">
+        <p class="lead">¿Está seguro que desea eliminar el dispositivo con N° de Serie **"{{ object.serial_number }}"**?</p>
+        
+        <div class="alert alert-warning" role="alert">
+            ⚠️ **Atención:** Al eliminar este dispositivo, también se eliminarán todas las **Lecturas (Readings)** asociadas a él (asumiendo que la relación en tu modelo `Reading` es en cascada).
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger mr-2">
+                <i class="fas fa-trash-alt"></i> Confirmar Eliminación
+            </button>
+            <a href="{% url 'cliente:device_list_html' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock content %}

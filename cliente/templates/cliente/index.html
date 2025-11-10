@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Bienvenido al Dashboard, {{ user.username }}!</h1>
+    <p class="lead">
+        Estás gestionando la organización: <strong>{{ user.userprofile.organization.name }}</strong>.
+    </p>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Zonas</div>
+                <div class="card-body">
+                    <h5 class="card-title">Mantenedor de Zonas</h5>
+                    <p class="card-text">Gestiona los puntos de venta y ubicaciones.</p>
+                    <a href="{% url 'cliente:zone_list_html' %}" class="btn btn-light">Ir a Zonas</a>
+                </div>
+            </div>
+        </div>
+        </div>
+</div>
+{% endblock %}

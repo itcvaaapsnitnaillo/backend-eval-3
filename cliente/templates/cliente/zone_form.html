@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}  {% block content %}
+<div class="container">
+    {% if object %}
+        <h2 class="mt-4">Editar Zona: {{ object.name }}</h2>
+    {% else %}
+        <h2 class="mt-4">Crear Nueva Zona</h2>
+    {% endif %}
+
+    <div class="card p-4 shadow-sm">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Nombre de Zona:</label>
+                {{ form.name|add_class:"form-control" }} 
+                {% if form.name.errors %}
+                    {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.address.id_for_label }}">Dirección:</label>
+                {{ form.address|add_class:"form-control" }}
+                {% if form.address.errors %}
+                    {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                {% if object %}
+                    Guardar Cambios
+                {% else %}
+                    Crear Zona
+                {% endif %}
+            </button>
+            <a href="{% url 'cliente:zone_list_html' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock content %}

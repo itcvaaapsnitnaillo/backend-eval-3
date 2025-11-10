@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreo IoT - {% block title %}{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            background-color: #343a40;
+            padding-top: 56px;
+        }
+        .sidebar a {
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 18px;
+            color: #f8f9fa;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .content {
+            margin-left: 250px; /* Espacio para la barra lateral */
+            padding: 20px;
+        }
+        /* La clase full-content ya no es necesaria con esta estructura, pero la mantendremos en CSS. */
+    </style>
+</head>
+<body>
+    
+<!--
+    {% if user.is_authenticated %}
+    
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'cliente:index' %}">IOT Monitoreo</a>
+                <span class="navbar-text ms-auto text-light me-3">
+                    Organización: {{ user.userprofile.organization.name }} | Usuario: {{ user.username }}
+                </span>
+            </div>
+        </nav>
+
+        <div class="sidebar">
+            <h5 class="text-white mt-3 ms-3">Menú Principal</h5>
+            <hr class="text-white mx-3">
+            <a href="{% url 'cliente:index' %}">Dashboard</a>
+
+            <h5 class="text-white mt-3 ms-3">Catálogo Global</h5>
+            <a href="#">Productos (Solo API)</a>
+            <a href="#">Categorías (Solo API)</a>
+            
+            <h5 class="text-white mt-3 ms-3">Organización (Cliente)</h5>
+            <a href="{% url 'cliente:zone_list_html' %}">Mantenedor de Zonas</a>
+            <a href="#">Mantenedor de Dispositivos</a>
+            <a href="#">Reporte de Lecturas</a>
+        </div>
+
+        <main class="content pt-5">
+        </main>
+        
+    {% else %}
+    
+        <main class="container mt-5">
+        </main>
+        
+    {% endif %}    
+-->
+    {% if user.is_authenticated %}
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'cliente:index' %}">IOT Monitoreo</a>
+                <span class="navbar-text ms-auto text-light me-3">
+                    Organización: {{ user.userprofile.organization.name }} | Usuario: {{ user.username }}
+                </span>
+                <a class="btn btn-outline-danger" href="#">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+
+        <div class="sidebar">
+            <h5 class="text-white mt-3 ms-3">Menú Principal</h5>
+            <hr class="text-white mx-3">
+            <a href="{% url 'cliente:index' %}">Dashboard</a>
+
+            <h5 class="text-white mt-3 ms-3">Catálogo Global</h5>
+            <a href="#">Productos (Solo API)</a>
+            <a href="#">Categorías (Solo API)</a>
+
+            <h5 class="text-white mt-3 ms-3">Organización (Cliente)</h5>
+            <a href="{% url 'cliente:zone_list_html' %}">Mantenedor de Zonas</a>
+            <a href="#">Mantenedor de Dispositivos</a>
+            <a href="#">Reporte de Lecturas</a>
+        </div>
+    {% else %}
+    <main class="container mt-5">
+            {% block content %}{% endblock %}
+        </main>
+
+    {% endif %} 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

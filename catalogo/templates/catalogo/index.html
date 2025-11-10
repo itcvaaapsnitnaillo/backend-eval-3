@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mt-4">Catálogo Global: Resumen y Mantenedores</h2>
+    <p class="lead text-muted">Gestión de la base de datos de Productos y sus clasificaciones.</p>
+    <hr>
+    
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-cubes"></i> Mantenedor de Productos</h5>
+                    <p class="card-text">Gestiona los tipos de sensores y dispositivos que componen tu inventario (Ej: Temperatura, Humedad, PH).</p>
+                    <a href="{% url 'catalogo:product_list_html' %}" class="btn btn-primary">
+                        Ir a Productos <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm h-100 border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success"><i class="fas fa-tags"></i> Mantenedor de Categorías</h5>
+                    <p class="card-text">Clasifica tus productos para una mejor organización (Ej: Sensores Ambientales, Medidores de Calidad, Actuadores).</p>
+                    <a href="{% url 'catalogo:category_list_html' %}" class="btn btn-success">
+                        Ir a Categorías <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm h-100 border-warning">
+                <div class="card-body">
+                    <h5 class="card-title text-warning"><i class="fas fa-exclamation-triangle"></i> Configuración de Umbrales</h5>
+                    <p class="card-text">Define los límites (Mínimo, Máximo, Excesivo) para cada tipo de Producto en el sistema.</p>
+                    <a href="{% url 'catalogo:product_list_html' %}" class="btn btn-warning">
+                        Configurar Umbrales <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

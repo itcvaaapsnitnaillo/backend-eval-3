@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2 class="mt-4">Mantenedor de Dispositivos</h2>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="{% url 'cliente:device_export_excel' %}" class="btn btn-success btn-sm mt-4">
+                <i class="fas fa-file-excel"></i> Exportar a Excel
+            </a>
+            <a href="{% url 'cliente:device_create_html' %}" class="btn btn-primary btn-sm mt-4">
+                <i class="fas fa-plus"></i> Crear Nuevo Dispositivo
+            </a>
+        </div>
+    </div>
+    
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <form method="GET" action="{% url 'cliente:device_list_html' %}" class="form-inline">
+                <input type="text" name="q" class="form-control mr-sm-2" placeholder="Buscar N/S, Producto, Zona" value="{{ request.GET.q }}">
+                <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+                {% if request.GET.q %}
+                    <a href="{% url 'cliente:device_list_html' %}" class="btn btn-sm btn-link ml-2">Limpiar</a>
+                {% endif %}
+            </form>
+        </div>
+        <div class="col-md-8 text-right">
+            <form method="GET" action="{% url 'cliente:device_list_html' %}" class="form-inline float-right">
+                <label for="page_size" class="mr-2">Mostrar:</label>
+                <select name="page_size" id="page_size" class="form-control form-control-sm" onchange="this.form.submit()">
+                    {% for size in pagination_options %}
+                        <option value="{{ size }}" {% if size == current_page_size %}selected{% endif %}>{{ size }}</option>
+                    {% endfor %}
+                </select>
+                {% for key, value in request.GET.items %}
+                    {% if key != 'page_size' and key != 'page' %}
+                        <input type="hidden" name="{{ key }}" value="{{ value }}">
+                    {% endif %}
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>
+                        <a href="{% url 'cliente:device_list_html' %}?order_by=serial_number&{{ query_string|cut:'order_by='|cut:'&' }}">
+                            N° de Serie <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{% url 'cliente:device_list_html' %}?order_by=product&{{ query_string|cut:'order_by='|cut:'&' }}">
+                            Producto <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{% url 'cliente:device_list_html' %}?order_by=zone__name&{{ query_string|cut:'order_by='|cut:'&' }}">
+                            Zona <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>Estado</th>
+                    <th>Última Lectura</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in devices %}
+                    <tr>
+                        <td>{{ device.serial_number }}</td>
+                        <td>{{ device.product.name }}</td>
+                        <td>{{ device.zone.name }}</td>
+                        <td>
+                            {% if device.is_active %}
+                                <span class="badge badge-success">Activo</span>
+                            {% else %}
+                                <span class="badge badge-danger">Inactivo</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ device.last_reading|default:"N/A" }}</td>
+                        <td>
+                            <a href="{% url 'cliente:device_update_html' device.pk %}" class="btn btn-info btn-sm">Editar</a>
+                            <a href="{% url 'cliente:device_delete_html' device.pk %}" class="btn btn-danger btn-sm delete-btn">Eliminar</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No hay dispositivos registrados para su organización.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        {% include 'cliente/paginator.html' %}
+    {% endif %}
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.querySelectorAll('.delete-btn').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = this.href;
+            Swal.fire({
+                title: '¿Está seguro?',
+                text: "¡No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, ¡eliminar!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            })
+        });
+    });
+</script>
+{% endblock content %}
