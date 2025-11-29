@@ -25,10 +25,10 @@ MEDIA_URL = '/img/'
 SECRET_KEY = 'django-insecure-p3a*6&$x*9wqk-3=-^#n54!67yc)lu4xv(6r#oj(63r)yf!hwx'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['34.229.144.228', '127.0.0.1']
-STATIC_ROOT = BASE_DIR / 'static_files' 
+ALLOWED_HOSTS = ['54.87.97.67', '34.229.144.228', '127.0.0.1', '*']
+STATIC_ROOT = BASE_DIR / 'static_files'
 
 # Application definition
 
@@ -82,11 +82,14 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'login_api',
+        'USER': 'api_user',
+        'PASSWORD': 'root',
+        'HOST': 'localhost',
+        'PORT': '3306',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators

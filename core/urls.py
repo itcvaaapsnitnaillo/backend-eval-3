@@ -28,7 +28,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     #path('api/v1/catalogo/', include('catalogo.urls')),
     path('catalogo/', include('catalogo.urls')),
-
+    #path('backend-python/', include('rest_framework.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
